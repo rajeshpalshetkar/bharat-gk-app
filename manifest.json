@@ -1,0 +1,12 @@
+{
+  "name": "भारत GK - सामान्य ज्ञान क्विज़",
+  "short_name": "भारत GK",
+  "description": "हिंदी में सामान्य ज्ञान पढ़ें, सुनें और क्विज़ खेलें।",
+  "lang": "hi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f8fd",
+  "theme_color": "#1769e0",
+  "icons": []
+}
