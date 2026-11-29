@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#1769e0">
+  <meta name="description" content="हिंदी में सामान्य ज्ञान सीखें, क्विज़ खेलें और अपनी तैयारी जाँचें।">
+  <title>भारत GK — सामान्य ज्ञान</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="भारत GK होम"><span class="brand-mark">भारत</span><span>GK</span></a>
+    <button id="soundToggle" class="icon-button" type="button" aria-label="आवाज़ चालू या बंद करें" title="आवाज़">🔊</button>
+  </header>
+
+  <main class="app-shell">
+    <section id="homeScreen" class="screen active">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">हर दिन कुछ नया सीखें</span>
+          <h1>ज्ञान बढ़ाएँ,<br><span>आत्मविश्वास जगाएँ।</span></h1>
+          <p>हिंदी में सामान्य ज्ञान पढ़ें, सुनें और क्विज़ से खुद को परखें।</p>
+          <button class="primary-button" id="startDailyBtn" type="button">आज का क्विज़ शुरू करें <span>→</span></button>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="book-emoji">📚</div><span class="spark spark-one">✦</span><span class="spark spark-two">✧</span></div>
+      </div>
+
+      <div class="section-heading"><div><span class="eyebrow">आपकी तैयारी</span><h2>आज का अभ्यास</h2></div><span class="date-chip" id="todayLabel">आज</span></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-icon blue">🧠</span><strong id="questionCount">0</strong><small>कुल प्रश्न</small></article>
+        <article class="stat-card"><span class="stat-icon green">🎯</span><strong id="bestScore">—</strong><small>सर्वश्रेष्ठ स्कोर</small></article>
+        <article class="stat-card"><span class="stat-icon orange">🔥</span><strong id="quizCount">0</strong><small>पूरे किए क्विज़</small></article>
+      </div>
+
+      <div class="section-heading"><div><span class="eyebrow">अपना विषय चुनें</span><h2>श्रेणियाँ</h2></div></div>
+      <div id="categoryGrid" class="category-grid"></div>
+
+      <div class="section-heading"><div><span class="eyebrow">रोज़ाना अभ्यास</span><h2>आज का सवाल</h2></div></div>
+      <article class="daily-card" id="dailyCard"><p class="muted">प्रश्न लोड हो रहे हैं…</p></article>
+    </section>
+
+    <section id="quizScreen" class="screen">
+      <div class="quiz-topline"><button class="back-button" id="backHomeBtn" type="button">← होम</button><span id="quizCategoryLabel" class="date-chip">सामान्य ज्ञान</span></div>
+      <div class="quiz-progress-row"><span id="questionPosition">प्रश्न 1</span><span id="progressPercent">0%</span></div>
+      <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+      <article class="question-card">
+        <div class="question-meta"><span class="question-number" id="questionNumber">01</span><button id="speakQuestionBtn" class="listen-button" type="button">🔊 सवाल सुनें</button></div>
+        <h2 id="questionText">प्रश्न लोड हो रहा है…</h2>
+        <div id="optionsList" class="options-list"></div>
+        <div id="answerFeedback" class="answer-feedback" aria-live="polite"></div>
+        <div class="quiz-actions"><button id="nextQuestionBtn" class="primary-button full-width" type="button" disabled>अगला सवाल <span>→</span></button></div>
+      </article>
+      <p class="quiz-note">ध्यान से पढ़ें। उत्तर चुनने के बाद सही जवाब और जानकारी दिखाई जाएगी।</p>
+    </section>
+
+    <section id="resultScreen" class="screen">
+      <div class="result-card">
+        <div class="result-medal">🏆</div>
+        <span class="eyebrow">क्विज़ पूरा हुआ</span>
+        <h1 id="resultTitle">बहुत अच्छा!</h1>
+        <p class="muted" id="resultSubtitle">आपने अभ्यास पूरा किया।</p>
+        <div class="score-circle"><strong id="finalScore">0%</strong><span>आपका स्कोर</span></div>
+        <div class="result-stats"><div><strong id="correctCount">0</strong><span>सही जवाब</span></div><div><strong id="wrongCount">0</strong><span>गलत जवाब</span></div><div><strong id="totalCount">0</strong><span>कुल सवाल</span></div></div>
+        <button class="primary-button full-width" id="retryBtn" type="button">फिर से अभ्यास करें ↻</button>
+        <button class="secondary-button full-width" id="homeFromResultBtn" type="button">होम पर जाएँ</button>
+      </div>
+    </section>
+
+    <section id="searchScreen" class="screen">
+      <div class="section-heading"><div><span class="eyebrow">ज्ञान खोजें</span><h2>प्रश्न खोजें</h2></div></div>
+      <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="प्रश्न या विषय लिखें…" autocomplete="off"></label>
+      <div id="searchResults" class="search-results"><p class="muted">खोजने के लिए कोई शब्द लिखें।</p></div>
+    </section>
+
+    <section id="savedScreen" class="screen">
+      <div class="section-heading"><div><span class="eyebrow">बाद में पढ़ने के लिए</span><h2>सेव किए सवाल</h2></div></div>
+      <div id="savedQuestions" class="search-results"><p class="muted">अभी कोई सवाल सेव नहीं है।</p></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="मुख्य नेविगेशन">
+    <button class="nav-item active" data-screen="homeScreen" type="button"><span>⌂</span><small>होम</small></button>
+    <button class="nav-item" data-screen="quizScreen" id="navQuiz" type="button"><span>▣</span><small>क्विज़</small></button>
+    <button class="nav-item" data-screen="searchScreen" type="button"><span>⌕</span><small>खोजें</small></button>
+    <button class="nav-item" data-screen="savedScreen" type="button"><span>♡</span><small>सेव</small></button>
+  </nav>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/quiz.js" defer></script>
+</body>
+</html>
